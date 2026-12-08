@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a vulnerability
+    url: https://github.com/cloud-iam/Keycloak-AT-Protocol/security/advisories/new
+    about: Please report security issues privately, not as public issues.
