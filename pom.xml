@@ -36,21 +36,21 @@
         <maven.compiler.release>21</maven.compiler.release>
 
         <keycloak.version>26.8.2</keycloak.version>
-        <nimbus-jose-jwt.version>10.0.2</nimbus-jose-jwt.version>
+        <nimbus-jose-jwt.version>10.11</nimbus-jose-jwt.version>
 
         <assertj-core.version>3.27.7</assertj-core.version>
-        <jacoco.version>0.8.13</jacoco.version>
-        <junit-jupiter.version>5.13.0</junit-jupiter.version>
-        <logback.version>1.5.21</logback.version>
-        <rest-assured.version>5.5.6</rest-assured.version>
-        <testcontainers.version>2.0.2</testcontainers.version>
-        <testcontainers-keycloak.version>4.2.1</testcontainers-keycloak.version>
+        <jacoco.version>0.8.16</jacoco.version>
+        <junit-jupiter.version>6.1.3</junit-jupiter.version>
+        <logback.version>1.6.8</logback.version>
+        <rest-assured.version>7.0.0</rest-assured.version>
+        <testcontainers.version>2.0.5</testcontainers.version>
+        <testcontainers-keycloak.version>4.4.1</testcontainers-keycloak.version>
 
-        <maven-compiler-plugin.version>3.13.0</maven-compiler-plugin.version>
-        <maven-dependency-plugin.version>3.9.0</maven-dependency-plugin.version>
-        <maven-jar-plugin.version>3.4.1</maven-jar-plugin.version>
-        <maven-shade-plugin.version>3.6.0</maven-shade-plugin.version>
-        <maven-surefire-plugin.version>3.5.4</maven-surefire-plugin.version>
+        <maven-compiler-plugin.version>3.16.0</maven-compiler-plugin.version>
+        <maven-dependency-plugin.version>3.11.0</maven-dependency-plugin.version>
+        <maven-jar-plugin.version>3.5.1</maven-jar-plugin.version>
+        <maven-shade-plugin.version>3.6.2</maven-shade-plugin.version>
+        <maven-surefire-plugin.version>3.6.1</maven-surefire-plugin.version>
     </properties>
 
     <dependencies>
