@@ -1,0 +1,28 @@
+name: Bug report
+description: Something doesn't work as documented
+labels: [bug]
+body:
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: Extension version and Keycloak version
+      placeholder: extension 1.0.0, Keycloak 26.8.2
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: |
+        What you did, what you expected, and what happened instead.
+        If login fails, tell us where your account is hosted (bsky.social or a self-hosted PDS) and whether your handle
+        is a custom domain. No need to share the handle itself.
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: Relevant Keycloak log lines (set com.cloudiam to DEBUG). Remove tokens, secrets and handles you don't want public.
+      render: text

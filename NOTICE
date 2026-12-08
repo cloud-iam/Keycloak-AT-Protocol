@@ -1,0 +1,7 @@
+Keycloak AT Protocol
+Copyright 2026 Cloud-IAM (https://www.cloud-iam.com)
+
+Licensed under the Apache License, Version 2.0; see the LICENSE file.
+
+This product bundles Nimbus JOSE + JWT (https://connect2id.com/products/nimbus-jose-jwt),
+Copyright Connect2id Ltd., licensed under the Apache License, Version 2.0.
