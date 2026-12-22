@@ -17,7 +17,7 @@ jobs:
       matrix:
         # Integration tests run against a real Keycloak in Docker (Testcontainers).
         # Add versions here to test them in CI. Login itself is not tested: it needs a real PDS on the internet.
-        keycloak: ["26.8.2"]
+        keycloak: ["26.8.2", "26.8.4"]
     steps:
       - uses: actions/checkout@v7
 
@@ -33,7 +33,7 @@ jobs:
         run: mvn -B verify
 
       - name: Upload provider jar
-        if: matrix.keycloak == '26.8.2'
+        if: matrix.keycloak == '26.8.4'
         uses: actions/upload-artifact@v7
         with:
           name: keycloak-at-protocol
