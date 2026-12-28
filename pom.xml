@@ -46,6 +46,7 @@
         <testcontainers.version>2.0.5</testcontainers.version>
         <testcontainers-keycloak.version>4.4.1</testcontainers-keycloak.version>
 
+        <cyclonedx-maven-plugin.version>2.9.3</cyclonedx-maven-plugin.version>
         <maven-compiler-plugin.version>3.16.0</maven-compiler-plugin.version>
         <maven-dependency-plugin.version>3.11.0</maven-dependency-plugin.version>
         <maven-jar-plugin.version>3.5.1</maven-jar-plugin.version>
@@ -256,6 +257,27 @@
                         <configuration>
                             <dataFile>${project.build.directory}/jacoco-agent/jacoco.exec</dataFile>
                             <outputDirectory>${project.build.directory}/reports/jacoco</outputDirectory>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+            <!-- Writes the CycloneDX SBOM of the jar: target/<finalName>.cdx.json.
+                 Provided dependencies are left out: they come with the Keycloak server, not with the jar. -->
+            <plugin>
+                <groupId>org.cyclonedx</groupId>
+                <artifactId>cyclonedx-maven-plugin</artifactId>
+                <version>${cyclonedx-maven-plugin.version}</version>
+                <executions>
+                    <execution>
+                        <id>sbom</id>
+                        <phase>package</phase>
+                        <goals>
+                            <goal>makeBom</goal>
+                        </goals>
+                        <configuration>
+                            <outputFormat>json</outputFormat>
+                            <includeProvidedScope>false</includeProvidedScope>
+                            <outputName>${project.build.finalName}.cdx</outputName>
                         </configuration>
                     </execution>
                 </executions>

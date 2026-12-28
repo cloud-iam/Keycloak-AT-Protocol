@@ -1,38 +1,64 @@
 name: release
 
-# Push a tag like v1.0.0 to build, test and publish a GitHub release with the provider jar attached.
+# Push a tag like v1.0.0 to build, test and publish a GitHub release with the provider jar and its SBOM attached.
+# The jar gets a signed build provenance and SBOM attestation.
 on:
   push:
     tags: ["v*"]
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
-  release:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
+  test:
+    uses: ./.github/workflows/build.yml
 
-      - uses: actions/setup-java@v6
+  release:
+    needs: test
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           distribution: temurin
           java-version: "21"
           cache: maven
 
       - name: Set version from tag
-        run: mvn -B -q versions:set -DnewVersion="${GITHUB_REF_NAME#v}" -DgenerateBackupPoms=false
+        id: version
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          mvn -B -q versions:set -DnewVersion="$VERSION" -DgenerateBackupPoms=false
 
-      - name: Build and test
-        run: mvn -B verify
+      - name: Build
+        run: mvn -B package -DskipTests
+
+      - name: Attest build provenance
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-path: target/keycloak-at-protocol-${{ steps.version.outputs.version }}.jar
+
+      - name: Attest SBOM
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-path: target/keycloak-at-protocol-${{ steps.version.outputs.version }}.jar
+          sbom-path: target/keycloak-at-protocol-${{ steps.version.outputs.version }}.cdx.json
 
       - name: Publish GitHub release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           JAR="target/keycloak-at-protocol-${GITHUB_REF_NAME#v}.jar"
+          SBOM="target/keycloak-at-protocol-${GITHUB_REF_NAME#v}.cdx.json"
           sha256sum "$JAR" > "$JAR.sha256"
-          KEYCLOAK_VERSION=$(mvn -B -q help:evaluate -Dexpression=keycloak.version -DforceStdout)
-          gh release create "$GITHUB_REF_NAME" "$JAR" "$JAR.sha256" \
+          MINIMUM=$(yq '.jobs.test.strategy.matrix.include[] | select(.target == "minimum") | .keycloak' .github/workflows/build.yml)
+          LATEST=$(mvn -B -q help:evaluate -Dexpression=keycloak.version -DforceStdout)
+          gh release create "$GITHUB_REF_NAME" "$JAR" "$JAR.sha256" "$SBOM" \
             --title "$GITHUB_REF_NAME" --verify-tag --generate-notes \
-            --notes "Tested with Keycloak $KEYCLOAK_VERSION."
+            --notes "Tested with Keycloak $MINIMUM and $LATEST."
