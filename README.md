@@ -1,6 +1,7 @@
 ![Keycloak AT-Protocol](.github/assets/banner.png)
 
 [![build](https://github.com/cloud-iam/Keycloak-AT-Protocol/actions/workflows/build.yml/badge.svg)](https://github.com/cloud-iam/Keycloak-AT-Protocol/actions/workflows/build.yml)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/cloud-iam/Keycloak-AT-Protocol/badge)](https://scorecard.dev/viewer/?uri=github.com/cloud-iam/Keycloak-AT-Protocol)
 [![license](https://img.shields.io/badge/license-Apache%202.0-blue)](LICENSE)
 [![keycloak](https://img.shields.io/badge/Keycloak-26.8.2%2B-4d4d4d)](https://www.keycloak.org)
 
@@ -121,6 +122,8 @@ Then:
    [latest release](https://github.com/cloud-iam/Keycloak-AT-Protocol/releases).
 2. Copy it into `$KEYCLOAK_HOME/providers/` (`/opt/keycloak/providers/` in the container image).
 3. Run `kc.sh build` if you use optimized startup, then restart Keycloak.
+
+You can verify the source of a jar with `gh attestation verify keycloak-at-protocol-<version>.jar --repo cloud-iam/Keycloak-AT-Protocol`.
 
 With Docker:
 

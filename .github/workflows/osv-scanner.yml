@@ -1,0 +1,42 @@
+name: osv-scanner
+
+# Scans the Maven dependencies against the OSV database.
+# Pull requests fail on a vulnerability they introduce. main is scanned on each push and every Monday:
+# that scan reports under Security > Code scanning and does not fail, since most findings come from
+# Keycloak's own dependencies, which are provided by the server and not bundled in the jar.
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 6 * * 1"
+
+permissions:
+  contents: read
+
+jobs:
+  scan-main:
+    if: github.event_name == 'push' || github.event_name == 'schedule'
+    permissions:
+      actions: read
+      contents: read
+      security-events: write
+    uses: google/osv-scanner-action/.github/workflows/osv-scanner-reusable.yml@349feacd90023a148735a5b92b3096cc47e6e9f8 # v2.8.1
+    with:
+      fail-on-vuln: false
+      scan-args: |-
+        -r
+        ./
+
+  scan-pr:
+    if: github.event_name == 'pull_request'
+    permissions:
+      actions: read
+      contents: read
+      security-events: write
+    uses: google/osv-scanner-action/.github/workflows/osv-scanner-reusable-pr.yml@349feacd90023a148735a5b92b3096cc47e6e9f8 # v2.8.1
+    with:
+      scan-args: |-
+        -r
+        ./
