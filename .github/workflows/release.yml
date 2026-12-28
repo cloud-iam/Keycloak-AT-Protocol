@@ -56,7 +56,7 @@ jobs:
         run: |
           JAR="target/keycloak-at-protocol-${GITHUB_REF_NAME#v}.jar"
           SBOM="target/keycloak-at-protocol-${GITHUB_REF_NAME#v}.cdx.json"
-          sha256sum "$JAR" > "$JAR.sha256"
+          (cd target && sha256sum "$(basename "$JAR")") > "$JAR.sha256"
           MINIMUM=$(yq '.jobs.test.strategy.matrix.include[] | select(.target == "minimum") | .keycloak' .github/workflows/build.yml)
           LATEST=$(mvn -B -q help:evaluate -Dexpression=keycloak.version -DforceStdout)
           gh release create "$GITHUB_REF_NAME" "$JAR" "$JAR.sha256" "$SBOM" \
